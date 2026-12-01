@@ -2,123 +2,173 @@
 <html lang="en">
 
 <head>
-    <title>Basketball Training Guide</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Training Guide - Basketball Training Guide</title>
+
+    <!-- Bootstrap 5 for basic spacing, dropdowns, and buttons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="container mt-3 mb-3">
 
-    <h1>Basketball Training Guide</h1>
+    <header>
+        <h1>Basketball Training Guide</h1>
 
-    <!-- Navigation -->
-    <a href="index.html">Home</a>
-    <a href="training.html">Training Guide</a>
-
-    <hr>
-
-    <!-- Introduction -->
-    <h2>Find Your Basketball Training</h2>
-
-    <p>
-        Select a basketball skill you want to improve.
-        The website will recommend drills based on your choice.
-    </p>
+        <!-- Navigation between the two pages -->
+        <nav>
+            <a href="index.html" class="me-3">Home</a>
+            <a href="training.html" aria-current="page">Training Guide</a>
+        </nav>
+    </header>
 
     <hr>
 
-    <!-- Basketball Skill Selection -->
-    <h2>Choose a Basketball Skill</h2>
+    <main>
 
-    <label for="skill">What do you want to improve?</label>
+        <section>
+            <h2>Find Your Basketball Training Guide</h2>
 
-    <select id="skill">
-        <option value="">Select a Skill</option>
-        <option value="shooting">Shooting</option>
-        <option value="handling">Ball Handling</option>
-        <option value="finishing">Finishing</option>
-        <option value="defense">Defense</option>
-        <option value="conditioning">Conditioning</option>
-    </select>
+            <p>
+                Every basketball player has different strengths and weaknesses.
+                Choose a skill you want to improve to find drills to practice.
+            </p>
+        </section>
 
-    <br><br>
+        <hr>
 
-    <button onclick="showDrills()">Show Training Drills</button>
+        <!-- US2: As a player, I want drills that match the skill I select -->
+        <section>
+            <h2>Choose a Basketball Skill</h2>
+
+            <label for="skill" class="form-label">What do you want to improve?</label>
+
+            <select id="skill" class="form-select mb-3">
+                <option value="">Select a Skill</option>
+                <option value="shooting">Shooting</option>
+                <option value="handling">Ball Handling</option>
+                <option value="finishing">Finishing</option>
+                <option value="defense">Defense</option>
+                <option value="conditioning">Conditioning</option>
+            </select>
+
+            <!-- Clicking this button calls the showDrills function -->
+            <button type="button" class="btn btn-secondary" onclick="showDrills()">
+                Show My Training Drills
+            </button>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Your Recommended Drills</h2>
+
+            <!-- aria-live lets screen readers announce updated results -->
+            <p id="drills" aria-live="polite">Your drills will appear here.</p>
+        </section>
+
+        <hr>
+
+        <!-- US3: As a player, I want advice that matches my experience level -->
+        <section>
+            <h2>Choose Your Experience Level</h2>
+
+            <label for="experience" class="form-label">What is your experience level?</label>
+
+            <select id="experience" class="form-select mb-3">
+                <option value="">Select an Experience Level</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+            </select>
+
+            <!-- Clicking this button calls the showTips function -->
+            <button type="button" class="btn btn-secondary" onclick="showTips()">
+                Get My Training Tips
+            </button>
+
+            <p id="tips" class="mt-3" aria-live="polite">Your training advice will appear here.</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Basketball Training Tips</h2>
+
+            <ul>
+                <li>Practice consistently.</li>
+                <li>Focus on improving your weaknesses.</li>
+                <li>Work on proper technique.</li>
+                <li>Take your time learning new skills.</li>
+                <li>Stay focused during training.</li>
+            </ul>
+        </section>
+
+    </main>
 
     <hr>
 
-    <!-- Recommended Drills -->
-    <h2>Your Recommended Drills</h2>
+    <footer>
+        <p>Created by Justin Mack</p>
+    </footer>
 
-    <p id="drills">Your drills will appear here.</p>
-
-    <hr>
-
-    <!-- Training Tips -->
-    <h2>Basketball Training Tips</h2>
-
-    <ul>
-        <li>Practice consistently.</li>
-        <li>Focus on improving your weaknesses.</li>
-        <li>Work on proper technique.</li>
-        <li>Take your time learning new skills.</li>
-        <li>Stay focused during training.</li>
-    </ul>
-
-    <hr>
-
-    <p>Created by Justin Mack</p>
-
-
-    <!-- JavaScript -->
     <script>
 
+        // Purpose: Display drills for the selected basketball skill.
+        // Parameters: None. The selection is read from the dropdown.
+        // Return value: None. The function updates the drills paragraph.
         function showDrills() {
 
-            // Get the basketball skill selected by the user
-            var skill = document.getElementById("skill").value;
+            // Read the selected skill and store it in a variable.
+            let skill = document.getElementById("skill").value;
 
-            // Check which skill was selected
-            if (skill == "shooting") {
-
+            // Use conditions to choose which drills to display.
+            if (skill === "shooting") {
                 document.getElementById("drills").innerHTML =
-                    "25 Form Shots<br>50 Catch and Shoot Shots<br>20 Free Throws";
-
+                    "25 Form Shots<br>50 Catch-and-Shoot Attempts<br>20 Free Throws";
             }
-
-            else if (skill == "handling") {
-
+            else if (skill === "handling") {
                 document.getElementById("drills").innerHTML =
-                    "30 Seconds of Crossovers<br>30 Seconds of Pound Dribbles<br>30 Seconds of Between the Legs";
-
+                    "30 Seconds of Pound Dribbles<br>30 Seconds of Crossovers<br>30 Seconds of Between-the-Legs Dribbles";
             }
-
-            else if (skill == "finishing") {
-
+            else if (skill === "finishing") {
                 document.getElementById("drills").innerHTML =
-                    "20 Right Hand Layups<br>20 Left Hand Layups<br>15 Floaters";
-
+                    "20 Right-Hand Layups<br>20 Left-Hand Layups<br>15 Floaters";
             }
-
-            else if (skill == "defense") {
-
+            else if (skill === "defense") {
                 document.getElementById("drills").innerHTML =
-                    "30 Seconds of Defensive Slides<br>20 Closeouts<br>30 Seconds of Defensive Stance";
-
+                    "30 Seconds of Defensive Slides<br>20 Closeouts<br>30 Seconds of Defensive Stance Holds";
             }
-
-            else if (skill == "conditioning") {
-
+            else if (skill === "conditioning") {
                 document.getElementById("drills").innerHTML =
-                    "5 Court Sprints<br>2 Minutes of Jump Rope<br>3 Sets of Defensive Slides";
-
+                    "5 Court Sprints<br>3 Sets of Defensive Slides<br>2 Minutes of Jump Rope";
             }
-
             else {
-
                 document.getElementById("drills").innerHTML =
                     "Please select a basketball skill.";
-
             }
+        }
 
+        // Purpose: Display advice for the selected experience level.
+        // Parameters: None. The selection is read from the dropdown.
+        // Return value: None. The function updates the tips paragraph.
+        function showTips() {
+
+            // Read the selected experience level.
+            let experience = document.getElementById("experience").value;
+
+            if (experience === "beginner") {
+                document.getElementById("tips").textContent =
+                    "Focus on shooting form, basic dribbling, and layups. Practice slowly and learn proper technique before increasing your speed.";
+            }
+            else if (experience === "intermediate") {
+                document.getElementById("tips").textContent =
+                    "Work on shooting while moving, combining dribble moves, and finishing with either hand. Practice at game speed while keeping control.";
+            }
+            else {
+                document.getElementById("tips").textContent =
+                    "Please select your experience level.";
+            }
         }
 
     </script>

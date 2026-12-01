@@ -2,80 +2,105 @@
 <html lang="en">
 
 <head>
-    <title>Basketball Training Guide</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home - Basketball Training Guide</title>
+
+    <!-- Bootstrap 5 for basic spacing and button styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="container mt-3 mb-3">
 
-    <h1>Basketball Training Guide</h1>
+    <header>
+        <h1>Basketball Training Guide</h1>
 
-    <!-- Navigation -->
-    <a href="index.html">Home</a>
-    <a href="training.html">Training Guide</a>
-
-    <hr>
-
-    <!-- Welcome Section -->
-    <h2>Welcome to My Basketball Website</h2>
-
-    <p>
-        This website helps basketball players ages 13-17
-        improve their skills and learn different training drills.
-    </p>
-
-    <p>
-        The goal is to help beginner and intermediate players
-        learn more about basketball.
-    </p>
-
-    <!-- JavaScript Button -->
-    <button onclick="showMessage()">Click Here</button>
-
-    <p id="message"></p>
+        <!-- Navigation between the two pages -->
+        <nav>
+            <a href="index.html" class="me-3" aria-current="page">Home</a>
+            <a href="training.html">Training Guide</a>
+        </nav>
+    </header>
 
     <hr>
 
-    <!-- Basketball Skills -->
-    <h2>Basketball Skills</h2>
+    <main>
 
-    <p>Here are some skills you can improve:</p>
+        <!-- US1: Visitors learn who the website is for and open the training guide -->
+        <section>
+            <h2>Welcome to Level Up Your Game!</h2>
 
-    <ul>
-        <li>Shooting</li>
-        <li>Ball Handling</li>
-        <li>Finishing</li>
-        <li>Defense</li>
-        <li>Conditioning</li>
-    </ul>
+            <p>
+                Basketball is more than just scoring points in a hoop.
+                It takes time, skill, discipline, and understanding
+                the small details of the game.
+            </p>
+
+            <p>
+                This website helps basketball players ages 13-17
+                improve their skills and learn different training drills.
+                It is for beginner and intermediate players who want
+                to develop better training habits.
+            </p>
+
+            <!-- This link opens the training page -->
+            <a href="training.html" class="btn btn-secondary">Explore Training Drills</a>
+        </section>
+
+        <hr>
+
+        <!-- Explain the five skills from the website plan -->
+        <section>
+            <h2>What Skills Can You Improve?</h2>
+
+            <ul>
+                <li>Shooting: Improve shooting form, accuracy, and consistency.</li>
+                <li>Ball Handling: Develop better dribbling, control, and confidence.</li>
+                <li>Finishing: Learn different ways to score around the basket.</li>
+                <li>Defense: Improve footwork, positioning, and defensive awareness.</li>
+                <li>Conditioning: Build stamina, speed, and endurance.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Why Is Basketball Training Important?</h2>
+
+            <p>
+                Becoming a better basketball player is not just about
+                practicing daily. It is about understanding what you
+                practice and why. Learning the details behind different
+                skills can help players improve their basketball IQ
+                and decision making.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- Basketball resources listed in the website plan -->
+        <section>
+            <h2>Basketball Resources</h2>
+
+            <ul>
+                <li>
+                    <a href="https://www.usab.com/play/player-resources">USA Basketball - Player Resources</a>
+                </li>
+
+                <li>
+                    <a href="https://jr.nba.com/">Jr. NBA - Youth Basketball Information</a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
 
     <hr>
 
-    <!-- Training Guide Link -->
-    <h2>Start Training</h2>
-
-    <p>
-        Visit the training guide to choose a skill
-        and find drills to practice.
-    </p>
-
-    <a href="training.html">Go to Training Guide</a>
-
-    <hr>
-
-    <p>Created by Justin Mack</p>
-
-
-    <!-- JavaScript -->
-    <script>
-
-        function showMessage() {
-
-            document.getElementById("message").innerHTML =
-                "Welcome! Choose a skill and start improving your game.";
-
-        }
-
-    </script>
+    <footer>
+        <p>Created by Justin Mack</p>
+    </footer>
 
 </body>
 
